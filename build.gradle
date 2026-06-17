@@ -1,0 +1,46 @@
+plugins {
+    id 'java'
+}
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+dependencies {
+    implementation 'com.google.code.gson:gson:2.10.1'
+    testImplementation 'org.testng:testng:7.10.0'
+    testImplementation 'com.codeborne:selenide:7.2.0'
+    testImplementation 'io.rest-assured:rest-assured:5.4.0'
+    testImplementation 'io.qameta.allure:allure-testng:2.24.0'
+    testImplementation 'io.qameta.allure:allure-rest-assured:2.24.0'
+    testImplementation 'io.qameta.allure:allure-selenide:2.24.0'
+}
+
+test {
+    useTestNG()
+    outputs.upToDateWhen { false }
+    systemProperty "allure.results.directory", "build/allure-results"
+    systemProperty "REQRES_API_KEY", project.findProperty("REQRES_API_KEY")
+}
+
+tasks.register('allureReport', Exec) {
+    dependsOn test
+    commandLine 'E:/allure-2.43.0/bin/allure.bat', 'generate', 'build/allure-results', '-o', 'build/allure-report', '--clean'
+}
+
+tasks.register('allureServe', Exec) {
+    dependsOn test
+    commandLine 'E:/allure-2.43.0/bin/allure.bat', 'serve', 'build/allure-results'
+}
+
+tasks.withType(Test) {
+    testLogging {
+        events "passed", "failed", "skipped", "standardOut", "standardError"
+    }
+}
