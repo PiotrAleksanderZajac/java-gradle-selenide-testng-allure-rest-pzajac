@@ -1,131 +1,67 @@
-# Java Gradle Selenide + TestNG + RestAssured + Allure
-A minimal, clean and production‑ready test automation project using:
+# 📘 Java Gradle Selenide + TestNG + RestAssured + Allure
+
+A clean, production‑ready **test automation framework** combining:
 
 - **Java 25**
 - **Gradle 9**
 - **TestNG**
-- **Selenide** (UI tests) (TODO)
-- **RestAssured** (API tests) (TODO)
+- **Selenide 7** (UI tests)
+- **RestAssured 5** (API tests)
 - **Allure TestNG** (reporting)
 - **Allure CLI** (local report server)
 
-This project is designed as a clean template for SDET / QA Automation work, with clear structure, reproducible builds and Allure reporting.
+This repository is designed as a **professional SDET/QA Automation template**, showcasing modern practices for API and UI test automation, clean structure, reproducible builds, and rich reporting.
 
 ---
 
-## 📁 Project structure
+## 🧰 Tech stack
 
-```
-src
- ├── test
- │    ├── java
- │    │     ├── api        # API tests (RestAssured + Allure)
- │    │     ├── ui         # UI tests (Selenide + Allure)
- │    │     └── base       # Base classes, config, setup
- │    └── resources        # Test resources (optional)
-build
- ├── allure-results        # Allure raw results (JSON)
- └── allure-report         # Generated HTML report
-```
+- **Java 25** — modern language features
+- **Gradle 9** — fast, reproducible builds
+- **TestNG** — flexible test runner
+- **Selenide 7** — concise UI automation with automatic waits
+- **RestAssured 5** — fluent API testing
+- **Allure 2** — reporting with steps, attachments, screenshots
+- **Allure‑Selenide** — automatic screenshots + page source on failure
 
 ---
 
 ## 🚀 Running tests
 
 ### Run all tests
-```
 ./gradlew test
-```
 
 ### Force re-run (ignores Gradle cache)
-```
 ./gradlew test --rerun-tasks
-```
 
 ### Clean project + run tests
-```
 ./gradlew clean test
-```
 
 ---
 
 ## 📊 Allure report
 
 ### Generate static report
-```
+
 ./gradlew allureReport
-```
 
 ### Start local Allure server (recommended)
-```
 ./gradlew allureServe
-```
 
-The report will open automatically in your browser.
+#### or directly via Allure CLI:
+
+allure serve build/allure-results
 
 ---
 
 ## 🧹 Cleaning results
 
 ### Remove all build artifacts (including Allure)
-```
+
 ./gradlew clean
-```
 
 ### Manual cleanup (Windows PowerShell)
-```
+
 rm -Recurse -Force build/allure-results
 rm -Recurse -Force build/allure-report
-```
 
----
-
-## 🧪 Example Test (API)
-
-```java
-@Listeners({AllureTestNg.class})
-public class CreateUserApiTest {
-
-    @Test
-    @Description("Sample API test to verify Allure integration")
-    public void shouldCreateUser() {
-        step("Executing test");
-        Assert.assertTrue(true);
-    }
-
-    @Step("Step: {0}")
-    private void step(String message) {}
-}
-```
-
----
-
-## 🛠 Tech stack
-
-- Java 25
-- Gradle 9
-- TestNG
-- Selenide
-- RestAssured
-- Allure TestNG
-- Allure CLI
-
----
-
-## 🔧 Useful commands
-
-```
-./gradlew test
-./gradlew test --rerun-tasks
-./gradlew clean
-./gradlew allureReport
-./gradlew allureServe
-```
-
----
-
-## 📌 Notes
-
-- Allure results are stored in: `build/allure-results`
-- Allure report is generated to: `build/allure-report`
-- The project uses Java Toolchain → no need to install Java manually
